@@ -1,0 +1,36 @@
+services:
+  backend:
+    build: ./src/backend
+    ports:
+      - "8009:8009"
+    env_file:
+      - ./src/backend/.env
+    environment:
+      # Override host-oriented values for the container network
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./src/frontend
+      args:
+        # Browser-side URL of the backend — set to http://<EC2_PUBLIC_IP>:8009
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8009}
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    volumes:
+      - redis-data:/data
+
+volumes:
+  redis-data:
