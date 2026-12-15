@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Focus Timer</title>
+  <link rel="stylesheet" href="timer.css" />
+</head>
+<body>
+  <main class="timer">
+    <nav class="modes" aria-label="Timer mode">
+      <button type="button" data-mode="focus" class="active">Focus</button>
+      <button type="button" data-mode="short">Short break</button>
+      <button type="button" data-mode="long">Long break</button>
+    </nav>
+    <p id="clock" class="clock" aria-live="polite">25:00</p>
+    <div class="controls">
+      <button id="start" type="button">Start</button>
+      <button id="reset" type="button" class="secondary">Reset</button>
+    </div>
+    <p class="count">Sessions done: <span id="sessions">0</span></p>
+  </main>
+  <script src="timer.js"></script>
+</body>
+</html>
