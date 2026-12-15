@@ -1,0 +1,79 @@
+:root {
+  --bg: #f6f5f2;
+  --ink: #22252d;
+  --radius: 8px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, sans-serif;
+}
+
+.app {
+  width: min(900px, 92vw);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+h1 { margin: 0 0 0.25rem; }
+
+kbd {
+  padding: 0 0.35rem;
+  border: 1px solid #c9c6bf;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+.palette {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.75rem;
+}
+
+.swatch {
+  height: 220px;
+  border: none;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 1rem;
+  font: 600 0.95rem ui-monospace, monospace;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.swatch:hover { transform: translateY(-4px); }
+
+button#generate {
+  align-self: flex-start;
+  padding: 0.6rem 1.4rem;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.toast {
+  min-height: 1.5rem;
+  margin: 0;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.toast.show { opacity: 1; }
+
+@media (max-width: 600px) {
+  .palette { grid-template-columns: 1fr; }
+  .swatch { height: 70px; }
+}

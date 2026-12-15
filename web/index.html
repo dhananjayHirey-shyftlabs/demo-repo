@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Color Palette Generator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Palette Generator</h1>
+      <p>Press <kbd>Space</kbd> or the button for a new palette. Click a swatch to copy its color.</p>
+    </header>
+    <section id="palette" class="palette" aria-live="polite"></section>
+    <button id="generate" type="button">Generate</button>
+    <p id="toast" class="toast" role="status"></p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
